@@ -1,0 +1,27 @@
+definition user {}
+
+definition team {
+  relation member: user
+}
+
+definition document {
+  relation owner: user | team#member
+  relation editor: user | team#member
+  relation viewer: user | team#member
+
+  permission read = owner + editor + viewer
+  permission write = owner + editor
+  permission share = owner
+}
+
+
+definition books{
+    relation owner : user
+    relation editor : user
+    relation viewer : user
+
+    permission read = owner + read
+    permission write = owner + editor
+    permission share = owner 
+
+}
